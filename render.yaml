@@ -1,15 +1,17 @@
 services:
   - type: web
-    name: saksham-mcp-server
+    name: aakash-mcp-server
     runtime: python
     plan: free
     buildCommand: pip install -r requirements.txt
-    startCommand: uvicorn server:app --host 0.0.0.0 --port $PORT
+    startCommand: uvicorn server:app --host 0.0.0.0 --port ${PORT:-10000}
     healthCheckPath: /
     envVars:
       - key: PYTHON_VERSION
         value: 3.11.9
       - key: AUTO_APPROVE
+        value: "true"
+      - key: RENDER
         value: "true"
       - key: GOOGLE_CREDENTIALS_JSON
         sync: false

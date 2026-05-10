@@ -10,7 +10,6 @@ if os.environ.get("GOOGLE_CREDENTIALS_JSON"):
     with open("credentials.json", "w") as f:
         f.write(os.environ.get("GOOGLE_CREDENTIALS_JSON"))
 
-logging.basicConfig(level=logging.INFO)
 # ---------------- LOGGING SETUP ---------------- #
 logging.basicConfig(
     level=logging.INFO,
